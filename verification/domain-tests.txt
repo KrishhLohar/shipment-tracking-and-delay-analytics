@@ -1,0 +1,8 @@
+test_kpi_denominators_filters_and_as_of (test_logistics.LogisticsTest.test_kpi_denominators_filters_and_as_of) ... ok
+test_missing_commitment_is_excluded_and_reported (test_logistics.LogisticsTest.test_missing_commitment_is_excluded_and_reported) ... ok
+test_replay_conflicts_and_out_of_order_events (test_logistics.LogisticsTest.test_replay_conflicts_and_out_of_order_events) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.040s
+
+OK

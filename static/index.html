@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight Monitor | Shipment analytics</title>
+<link rel="stylesheet" href="/dashboard.css">
+<script src="/dashboard.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/">Freight Monitor</a><span>Operations workspace</span></div></header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1>Shipment performance</h1><p>Track delivery commitments, overdue freight and incoming carrier data.</p></div>
+    <a class="button secondary" href="#imports">Import center</a>
+  </section>
+  <form id="filters" class="panel filters" aria-label="Report filters">
+    <label>Report as of (UTC)<input name="asOf" type="datetime-local" step="1" required></label>
+    <label>Route<select name="route"><option value="">All routes</option></select></label>
+    <label>Carrier<select name="carrier"><option value="">All carriers</option></select></label>
+    <button>Apply filters</button>
+  </form>
+  <p class="freshness" id="freshness" role="status"></p>
+  <section id="metrics" class="metrics" aria-label="Delivery indicators"></section>
+  <section class="breakdowns" aria-label="Performance breakdowns">
+    <article class="panel block"><h2>Route performance</h2><div id="routes"></div></article>
+    <article class="panel block"><h2>Carrier performance</h2><div id="carriers"></div></article>
+  </section>
+  <details class="panel block daily"><summary>Performance by booking day (UTC)</summary><div id="days"></div></details>
+  <section class="panel block" aria-labelledby="shipments-heading">
+    <h2 id="shipments-heading">Shipments</h2>
+    <label class="search">Find tracking ID<input id="search" type="search"></label>
+    <div class="scroll"><table><thead><tr><th>Tracking ID</th><th>Route</th><th>Milestone</th><th>Commitment (UTC)</th><th>Delivery (UTC)</th><th>SLA</th><th>Late min</th><th>Transit min</th></tr></thead><tbody id="shipments"></tbody></table></div>
+  </section>
+  <section class="panel block imports" id="imports" aria-labelledby="import-heading">
+    <h2 id="import-heading">Import center</h2>
+    <p>Upload a JSON batch of shipments and events up to 2 MiB. Select a batch to review its source rows and validation results.</p>
+    <form id="upload"><label>Shipment batch<input id="file" type="file" accept=".json,application/json" required></label><button>Import batch</button></form>
+    <p id="import-status" role="status"></p>
+    <div class="scroll"><table><thead><tr><th>Batch</th><th>Received (UTC)</th><th>Accepted</th><th>Duplicate</th><th>Quarantined</th></tr></thead><tbody id="batches"></tbody></table></div>
+  </section>
+</main>
+<dialog id="detail">
+  <div class="dialog-head"><h2 id="detail-title"></h2><form method="dialog"><button class="secondary">Close</button></form></div>
+  <div id="detail-content"></div>
+</dialog>
+</body>
+</html>

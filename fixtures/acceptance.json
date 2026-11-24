@@ -1,0 +1,17 @@
+{
+  "asOf": "2026-11-23T11:00:00Z",
+  "shipments": [
+    {"trackingId":"DEMO-A","route":"BLR-MUM","carrier":"ARROW","bookedAt":"2026-11-23T08:00:00Z","committedAt":"2026-11-23T10:00:00Z"},
+    {"trackingId":"DEMO-B","route":"BLR-MUM","carrier":"ARROW","bookedAt":"2026-11-23T08:00:00Z","committedAt":"2026-11-23T10:00:00Z"},
+    {"trackingId":"DEMO-C","route":"PUN-DEL","carrier":"NORTH","bookedAt":"2026-11-23T08:00:00Z","committedAt":"2026-11-23T10:00:00Z"}
+  ],
+  "events": [
+    {"source":"fixture","eventId":"a-depart","trackingId":"DEMO-A","occurredAt":"2026-11-23T08:30:00Z","milestone":"DISPATCHED","location":"Bengaluru"},
+    {"source":"fixture","eventId":"a-finish","trackingId":"DEMO-A","occurredAt":"2026-11-23T09:50:00Z","milestone":"DELIVERED","location":"Mumbai"},
+    {"source":"fixture","eventId":"b-finish","trackingId":"DEMO-B","occurredAt":"2026-11-23T10:30:00Z","milestone":"DELIVERED","location":"Mumbai"},
+    {"source":"fixture","eventId":"b-older","trackingId":"DEMO-B","occurredAt":"2026-11-23T09:40:00Z","milestone":"IN_TRANSIT","location":"Hub"},
+    {"source":"fixture","eventId":"b-finish","trackingId":"DEMO-B","occurredAt":"2026-11-23T10:30:00Z","milestone":"DELIVERED","location":"Mumbai"},
+    {"source":"fixture","eventId":"c-depart","trackingId":"DEMO-C","occurredAt":"2026-11-23T08:45:00Z","milestone":"DISPATCHED","location":"Pune"}
+  ],
+  "expected": {"eligibleDeliveries":2,"onTimeDeliveries":1,"onTimeRate":0.5,"openOverdue":1,"lateMinutes":{"DEMO-B":30},"duplicateEvents":1,"DEMO-BState":"DELIVERED"}
+}

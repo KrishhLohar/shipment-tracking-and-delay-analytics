@@ -1,0 +1,21 @@
+{
+  "shipments": [],
+  "events": [
+    {
+      "source": "fixture",
+      "eventId": "b-finish",
+      "trackingId": "DEMO-B",
+      "occurredAt": "2026-11-23T10:30:00Z",
+      "milestone": "DELIVERED",
+      "location": "Mumbai"
+    },
+    {
+      "source": "fixture",
+      "eventId": "invalid-zone",
+      "trackingId": "DEMO-B",
+      "occurredAt": "2026-11-23T10:31:00",
+      "milestone": "DELIVERED",
+      "location": "Mumbai"
+    }
+  ]
+}
